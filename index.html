@@ -92,7 +92,7 @@ body[data-bg=training] #bg{background-image:url(data:image/jpeg;base64,/9j/4AAQS
  <section class="t s8 vision"><div class="lbl">Project you · vision</div><q id="vision" contenteditable="true" spellcheck="false"></q><small>Tap the words to change them</small></section>
 
  <style>.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}@media(min-width:520px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}.nums div{background:rgba(255,255,255,.12);border:1px solid var(--edge);border-radius:14px;padding:10px 12px}.nums b{display:block;font:600 24px/1 var(--serif)}.nums span{font-size:11.5px;color:var(--mut)}</style>
- <section class="t s4 numsT"><div class="lbl"><span id="yrL">2026 in numbers</span><b>year so far</b></div><div class="nums" id="nums"></div></section>
+ <section class="t s4 numsT"><div class="lbl"><span id="yrL">2026 in numbers</span><b>year so far</b></div><div class="nums" id="nums" data-sortbox="nums"></div></section>
 
  <style>.plan .row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid rgba(255,255,255,.12)}.plan .row:first-child{border-top:0}.plan .tm{font:600 15px/1 var(--serif);color:var(--mut)}.plan b{display:block;font-weight:600}.plan small{color:var(--mut);font-size:12.5px}.plan .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--hi));display:inline-block;margin-right:6px}</style>
  <section class="t s6 plan"><div class="lbl">Today’s plan<b id="planN"></b></div><div id="plan"></div></section>
@@ -109,7 +109,9 @@ body[data-bg=training] #bg{background-image:url(data:image/jpeg;base64,/9j/4AAQS
  <section class="t s4 chart" data-go="life:health"><div class="lbl">Weight · last 30 days<b id="wtN"></b></div><div id="wt"></div></section>
 
  <style>.weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-top:12px}.weeks i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14)}.weeks i.on{background:var(--hi);border-color:transparent}.weeks i.now{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45)}</style>
- <section class="t s4"><div class="lbl"><span id="balL">2026 life balance</span><b id="weeksLeft"></b></div><div class="weeks" id="weeks"></div></section>
+ <style>.qrow{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:center;width:100%;background:none;padding:3px 0;border-radius:10px;color:inherit}.qrow .qn{font-size:11.5px;font-weight:700;color:var(--mut);text-align:left}.qrow.cur .qn{color:#fff}.qrow.sel{background:rgba(255,255,255,.08)}.qrow .weeks{margin:0}
+ #qGoal{margin-top:10px;border-top:1px solid var(--edge);padding-top:10px}.qhead{display:flex;justify-content:space-between;align-items:baseline}.qhead b{font:600 16px/1.2 var(--serif)}.qhead small{color:var(--mut);font-size:12px}.qtxt{margin-top:6px;min-height:44px;font-size:14px;line-height:1.5;outline:none;border-radius:10px;padding:6px 8px;background:rgba(255,255,255,.07)}.qtxt:empty::before{content:attr(data-ph);color:var(--mut)}</style>
+ <section class="t s4 qtrs"><div class="lbl"><span id="balL">2026 life balance</span><b id="weeksLeft"></b></div><div id="weeks"></div><div id="qGoal"></div></section>
 
  <style>.seg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}.seg button{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12)}.seg button.on{background:var(--hi);color:var(--deep)}.mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:10.5px;color:var(--mut);white-space:nowrap}.mb i{width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#eaf3ff,#8fbcff);min-height:3px}.mb b{font:600 13px/1 var(--serif);color:#fff}.pipe{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:12px;background:rgba(255,255,255,.1)}.pipe i{display:block}.leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--mut)}</style>
  <section class="t s8"><div class="lbl">Marketing & advertising<b>last 8 weeks</b></div><div id="mkt"></div></section>
@@ -123,6 +125,7 @@ body[data-bg=training] #bg{background-image:url(data:image/jpeg;base64,/9j/4AAQS
  <div class="modal" id="rmodal" hidden><div><h3>Restore this backup?</h3><p id="rinfo"></p><div class="btns"><button class="ghost" id="rno">Cancel</button><button class="btn" id="ryes">Restore</button></div></div></div>
  <div id="toastJ" role="status" hidden></div>
  </div>
+ <p class="sorthint">Hold a card or number to move, remove or add · <button type="button" id="sortReset">Reset layout</button></p>
 </div>
 
 <style>#view{position:fixed;left:0;right:0;bottom:0;top:var(--barH,60px)}#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:dark}@media(min-width:900px){#view{left:240px;top:0}}</style>
@@ -203,7 +206,7 @@ function nums(){
  const o2o=ok?(C.oneToOnes||[]).filter(o=>String(o.date).startsWith(ys)).length:null
  const tiles=[[new Set(logs.map(l=>l.sessionDate||l.date)).size,'training days'],[logs.length,'sets logged'],[cnt('person'),'new people met'],[cnt('cooked'),'homemade meals'],
   [ok?leads.length:'—','leads'],[ok?leads.filter(l=>l.stage==='joined').length:'—','leads joined'],[o2o==null?'—':o2o,'1-1s'],[cnt('moment'),'present moments']]
- $('nums').innerHTML=tiles.map(([n,l])=>'<div><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>').join('')}
+ $('nums').innerHTML=tiles.map(([n,l])=>'<div data-sort="'+esc(l)+'"><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>').join('');try{applyOrder($('nums'))}catch(e){}}
 
 function plan(){
  const n=new Date(),today=ymd(n),dow=(n.getDay()+6)%7,rows=[],c=get('coachingOS_summary'),a=get('athleteOS_summary'),l=get('personal-os-summary')
@@ -269,10 +272,18 @@ function weight(){
    +'<path d="'+path+'" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+pts.map((p,i)=>'<circle cx="'+X(p.date)+'" cy="'+Y(+p.value)+'" r="'+(i===pts.length-1?5:2.8)+'" fill="#fff"><title>'+fmtD(p.date)+': '+(+p.value).toFixed(1)+' kg</title></circle>').join('')
    +'<text x="'+pl+'" y="'+(H-5)+'" font-size="10.5" fill="rgba(220,234,255,.7)">'+fmtD(pts[0].date)+'</text><text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end" font-size="10.5" fill="rgba(220,234,255,.7)">'+fmtD(last.date)+'</text>'}
  draw();if(window.ResizeObserver){weight.ro&&weight.ro.disconnect();weight.ro=new ResizeObserver(draw);weight.ro.observe(svg)}}
+const QM=['Jan – Mar','Apr – Jun','Jul – Sep','Oct – Dec']
+let qSel=null
+function qGoals(){try{return JSON.parse(localStorage.getItem('jackos-qgoals')||'{}')||{}}catch(e){return {}}}
 function weeks(){
- const n=new Date(),y0=new Date(n.getFullYear(),0,1),wk=Math.min(52,Math.floor((n-y0)/(7*864e5))+1)
- $('weeksLeft').textContent=(52-wk)+' weeks left'
- $('weeks').innerHTML=Array.from({length:52},(_,i)=>'<i class="'+(i+1<wk?'on':i+1===wk?'now':'')+'"></i>').join('')}
+ const n=new Date(),y=n.getFullYear(),y0=new Date(y,0,1),wk=Math.min(52,Math.floor((n-y0)/(7*864e5))+1),cq=Math.min(3,Math.floor((wk-1)/13)),qLeft=(cq+1)*13-wk
+ if(qSel==null)qSel=cq
+ $('weeksLeft').textContent='Q'+(cq+1)+' · '+qLeft+' week'+(qLeft===1?'':'s')+' left'
+ $('weeks').innerHTML=[0,1,2,3].map(q=>'<button type="button" class="qrow'+(q===cq?' cur':'')+(q===qSel?' sel':'')+'" data-q="'+q+'" aria-label="Quarter '+(q+1)+' goals"><span class="qn">Q'+(q+1)+'</span><span class="weeks">'+Array.from({length:13},(_,j)=>{const i=q*13+j;return '<i class="'+(i+1<wk?'on':i+1===wk?'now':'')+'"></i>'}).join('')+'</span></button>').join('')
+ const G=qGoals(),key=y+'-Q'+(qSel+1),txt=G[key]||''
+ $('qGoal').innerHTML='<div class="qhead"><b>Q'+(qSel+1)+' goals</b><small>'+QM[qSel]+' '+y+(qSel===cq?' · now':qSel<cq?' · done':'')+'</small></div><div class="qtxt" id="qTxt" contenteditable="true" spellcheck="false" data-ph="Tap to write your Q'+(qSel+1)+' goals">'+esc(txt).replace(/\n/g,'<br>')+'</div>'
+ const t=$('qTxt');t.addEventListener('blur',()=>{const G=qGoals(),v=t.innerText.trim();if(v)G[key]=v;else delete G[key];try{localStorage.setItem('jackos-qgoals',JSON.stringify(G))}catch(e){}})
+ $('weeks').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qSel=+b.dataset.q;weeks()})}
 
 function mkt(){
  const c=get('coachingOS_summary'),el=$('mkt')
@@ -322,12 +333,103 @@ function bk(){
  const m=get('jackos-backupMeta'),t=m&&Date.parse(m.lastBackup),d=t?Math.floor((Date.now()-t)/864e5):null;$('savedAgo').textContent=d==null?'':d<1?'· today':d===1?'· yesterday':'· '+d+' days ago'}
 
 function home(){[hello,vision,nums,plan,sess,trainWeek,bench,weight,weeks,mkt,life,work,bk].forEach(f=>{try{f()}catch(e){console.warn(f.name,e)}})}
-let rt;addEventListener('storage',()=>{if(!$('home').hidden){clearTimeout(rt);rt=setTimeout(home,300)}})
+let rt;addEventListener('storage',()=>{if(!$('home').hidden&&!window.__sorting){clearTimeout(rt);rt=setTimeout(home,300)}})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)home()})
 const barH=()=>document.documentElement.style.setProperty('--barH',(document.querySelector('.bar').offsetHeight||0)+'px');barH();addEventListener('resize',barH)
 show('home:')
 setTimeout(()=>['training','life','work'].forEach(frame),800)  // load the areas quietly so Home has fresh numbers
 setTimeout(()=>{if(!$('home').hidden)home()},4000)
 }
+</script>
+
+<style>
+#home [data-sort]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .18s ease,box-shadow .18s ease,opacity .18s,translate .22s cubic-bezier(.2,.8,.2,1);position:relative}
+#home [data-sort] [contenteditable]{-webkit-user-select:text;user-select:text}
+#home .sorting{transform:scale(1.04);box-shadow:0 24px 50px -12px rgba(0,0,0,.6),0 0 0 2px rgba(220,234,255,.7)!important;z-index:30;opacity:.97;will-change:translate}
+#home.editing .g>[data-sort]:not(.sorting),#home.editing .nums>[data-sort]:not(.sorting){animation:jig .28s ease-in-out infinite alternate}
+#home.editing [contenteditable]{pointer-events:none}
+@keyframes jig{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+#home [data-sort].hid{display:none!important}
+.sx{display:none;position:absolute;top:8px;right:8px;z-index:6;width:32px;height:32px;border-radius:50%;background:#ff3b30;color:#fff;font:800 22px/30px system-ui;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.9);padding:0;min-height:0}.nums .sx{top:6px;right:6px;width:26px;height:26px;font-size:18px;line-height:24px}
+#home.editing .sx{display:block}
+.editbar{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:40;gap:8px}
+#home.editing~.editbar,#home.editing .editbar{display:flex}
+.editbar button{min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.editbar .done{background:var(--hi);color:var(--deep)}.editbar .add{background:#0f2d66;color:#fff;border:1px solid var(--edge)}
+.hidlist{display:none;margin:14px 0 80px;padding:14px;border-radius:18px;background:rgba(15,45,102,.55);border:1px solid var(--edge)}
+#home.editing .hidlist.show{display:block}
+.hidlist h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.hidlist .chips{display:flex;flex-wrap:wrap;gap:8px}.hidlist .chips button{min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--edge);font-weight:600;font-size:13.5px}
+.hidlist .none{color:var(--mut);font-size:13px;margin:0}
+.sorthint{text-align:center;color:var(--mut);font-size:12.5px;margin:18px 0 8px}.sorthint button{color:var(--hi);text-decoration:underline;font-size:12.5px;background:none;padding:6px 2px;min-height:32px}
+#home.editing .sorthint{display:none}
+</style>
+<script>
+(function(){
+ const KEY='jackos-order',home=document.getElementById('home');
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}};
+ const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+ const items=box=>[...box.children].filter(x=>x.dataset&&x.dataset.sort!=null);
+ const nameOf=it=>{const l=it.querySelector('.lbl span,.lbl');if(l&&l.textContent.trim())return l.textContent.trim().replace(/\s+/g,' ').slice(0,28);const sp=it.querySelector('span');return (sp?sp.textContent:it.dataset.sort).trim().slice(0,28)};
+ const addX=box=>items(box).forEach(it=>{if(!it.querySelector(':scope>.sx')){const x=document.createElement('button');x.type='button';x.className='sx';x.textContent='−';x.setAttribute('aria-label','Remove '+nameOf(it));it.appendChild(x)}});
+ window.applyOrder=function(box){if(!box||!box.dataset.sortbox)return;const o=load(),k=box.dataset.sortbox,ord=o[k],hid=(o.hidden&&o.hidden[k])||[];
+  if(Array.isArray(ord)){const map=new Map(items(box).map(x=>[x.dataset.sort,x]));ord.forEach(key=>{const el=map.get(key);if(el){box.appendChild(el);map.delete(key)}});map.forEach(el=>box.appendChild(el))}
+  items(box).forEach(it=>it.classList.toggle('hid',hid.includes(it.dataset.sort)));addX(box);if(home.classList.contains('editing'))renderHidden()};
+ const persist=box=>{const o=load();o[box.dataset.sortbox]=items(box).map(x=>x.dataset.sort);save(o)};
+ const setHidden=(box,key,on)=>{const o=load();o.hidden=o.hidden||{};const k=box.dataset.sortbox,L=new Set(o.hidden[k]||[]);on?L.add(key):L.delete(key);o.hidden[k]=[...L];save(o);applyOrder(box)};
+ const g=document.querySelector('#home .g');if(!g)return;g.dataset.sortbox='home';
+ [...g.children].filter(x=>x.tagName==='SECTION').forEach((x,i)=>{x.dataset.sort='c'+i});
+ const nums=document.getElementById('nums');
+ // edit bar + hidden list
+ const hl=document.createElement('div');hl.className='hidlist';hl.innerHTML='<h4>Add back</h4><div class="chips" id="hidChips"></div>';g.after(hl);
+ const bar=document.createElement('div');bar.className='editbar';bar.innerHTML='<button type="button" class="add" id="editAdd">+ Add</button><button type="button" class="done" id="editDone">Done</button>';home.appendChild(bar);
+ function renderHidden(){const o=load(),H=o.hidden||{},rows=[];[[g,'Cards'],[nums,'Numbers']].forEach(([box,t])=>{if(!box)return;(H[box.dataset.sortbox]||[]).forEach(k=>{const it=items(box).find(x=>x.dataset.sort===k);if(it)rows.push('<button type="button" data-unhide="'+box.dataset.sortbox+'|'+k+'">+ '+nameOf(it).replace(/</g,'&lt;')+(box===nums?' <small style="opacity:.6">number</small>':'')+'</button>')})});
+  document.getElementById('hidChips').innerHTML=rows.length?rows.join(''):'<p class="none">Nothing hidden – tap − on a card or number to remove it.</p>'}
+ const enterEdit=()=>{if(home.classList.contains('editing'))return;home.classList.add('editing');renderHidden();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+ const exitEdit=()=>{home.classList.remove('editing');hl.classList.remove('show')};
+ document.getElementById('editDone').onclick=exitEdit;
+ document.getElementById('editAdd').onclick=()=>{renderHidden();hl.classList.toggle('show');if(hl.classList.contains('show'))hl.scrollIntoView({block:'center',behavior:'smooth'})};
+ home.addEventListener('click',e=>{const x=e.target.closest('.sx');if(x){e.preventDefault();e.stopPropagation();const it=x.parentElement;setHidden(it.parentElement,it.dataset.sort,true);return}
+  const u=e.target.closest('[data-unhide]');if(u){e.preventDefault();e.stopPropagation();const [bk,k]=u.dataset.unhide.split('|'),box=bk==='home'?g:nums;setHidden(box,k,false);renderHidden();return}},true);
+ applyOrder(g);applyOrder(nums);
+ let timer=null,drag=null,sx=0,sy=0,swallow=false,lx=0,ly=0,raf=0;
+ const scroller=()=>{let el=g.parentElement;while(el&&el!==document.body){const oy=getComputedStyle(el).overflowY;if((oy==='auto'||oy==='scroll')&&el.scrollHeight>el.clientHeight+2)return el;el=el.parentElement}return document.scrollingElement||document.documentElement};
+ const itemAt=(x,y,box,skip)=>{const els=document.elementsFromPoint?document.elementsFromPoint(x,y):[document.elementFromPoint(x,y)];for(const el of els){const it=el&&el.closest&&el.closest('[data-sort]');if(it&&it!==skip&&it.parentElement===box&&!it.classList.contains('hid'))return it}return null};
+ // keep the lifted card under the finger wherever its slot moves to
+ const follow=()=>{if(!drag)return;const r=drag.it.getBoundingClientRect(),slotL=r.left-drag.tx,slotT=r.top-drag.ty;drag.tx=lx-drag.ox-slotL;drag.ty=ly-drag.oy-slotT;drag.it.style.translate=drag.tx+'px '+drag.ty+'px'};
+ // smooth reflow of the other cards (FLIP) when the order changes
+ const reorder=(fn)=>{const sib=items(drag.box).filter(x=>x!==drag.it),before=new Map(sib.map(x=>[x,x.getBoundingClientRect()]));fn();
+  sib.forEach(x=>{const a=before.get(x),b=x.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(!dx&&!dy)return;x.style.transition='none';x.style.translate=dx+'px '+dy+'px';requestAnimationFrame(()=>{x.style.transition='';x.style.translate='0px 0px'})})};
+ const start=it=>{if(!it.isConnected||!it.parentElement)return;window.__sorting=true;const r=it.getBoundingClientRect();drag={it,box:it.parentElement,ox:lx-r.left,oy:ly-r.top,tx:0,ty:0,sc:scroller()};it.style.transition='transform .18s ease,box-shadow .18s ease';it.classList.add('sorting');enterEdit();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}tick()};
+ // where a card really sits (ignoring any slide animation in progress)
+ const lrect=el=>{const r=el.getBoundingClientRect(),t=String(getComputedStyle(el).translate||'').split(' '),dx=parseFloat(t[0])||0,dy=parseFloat(t[1])||0;return {l:r.left-dx,t:r.top-dy,r:r.right-dx,b:r.bottom-dy,w:r.width,h:r.height}};
+ const move=(x,y)=>{lx=x;ly=y;if(!drag)return;follow();
+  const sib=items(drag.box).filter(el=>el!==drag.it&&!el.classList.contains('hid'));let t=null,tr=null;
+  for(const el of sib){const q=lrect(el);if(x>=q.l&&x<=q.r&&y>=q.t&&y<=q.b){t=el;tr=q;break}}
+  // after swapping with a card, don't swap with it again until the finger has left it – stops the flicker
+  if(drag.lock&&drag.lock!==t)drag.lock=null;
+  if(!t||t===drag.lock)return;
+  const kids=[...drag.box.children],a=kids.indexOf(drag.it),b=kids.indexOf(t);if(a===b)return;
+  const mine=drag.it.getBoundingClientRect(),myTop=mine.top-drag.ty,sameRow=Math.abs(tr.t-myTop)<12;
+  // only swap once the finger is past the middle of the card it's moving over
+  if(b>a){if(sameRow?x<tr.l+tr.w/2:y<tr.t+tr.h/2)return}else{if(sameRow?x>tr.l+tr.w/2:y>tr.t+tr.h/2)return}
+  reorder(()=>{if(a<b)t.after(drag.it);else t.before(drag.it)});drag.lock=t;follow()};
+ // auto-scroll when the finger is near the top or bottom of the screen
+ const tick=()=>{cancelAnimationFrame(raf);if(!drag)return;const H=innerHeight,edge=120;let v=0;if(ly<edge)v=-Math.min(22,Math.ceil((edge-ly)/4));else if(ly>H-edge)v=Math.min(22,Math.ceil((ly-(H-edge))/4));if(v){const sc=drag.sc,win=sc===document.scrollingElement||sc===document.documentElement,b=win?scrollY:sc.scrollTop;if(win)scrollBy(0,v);else sc.scrollTop+=v;if((win?scrollY:sc.scrollTop)!==b)move(lx,ly)}raf=requestAnimationFrame(tick)};
+ const end=()=>{clearTimeout(timer);timer=null;window.__sorting=false;cancelAnimationFrame(raf);if(!drag)return;const d=drag;drag=null;try{d.it.style.transition='';d.it.classList.remove('sorting');d.it.style.translate='0px 0px';setTimeout(()=>{d.it.style.translate='';d.it.style.transition=''},260);persist(d.box)}catch(e){}swallow=true;setTimeout(()=>swallow=false,350)};
+ const down=(e,x,y)=>{lx=x;ly=y;const t=e.target;if(t.closest('.sx,.editbar,.hidlist'))return;const it=t.closest('#home [data-sort]');if(!it)return;if(!home.classList.contains('editing')&&t.closest('[contenteditable],input,textarea,select'))return;
+  // inside the numbers card, a press on a number moves the number, not the card
+  sx=x;sy=y;clearTimeout(timer);timer=setTimeout(()=>{timer=null;start(it)},home.classList.contains('editing')?160:450)};
+ document.addEventListener('touchstart',e=>{const p=e.touches[0];down(e,p.clientX,p.clientY)},{passive:true});
+ document.addEventListener('touchmove',e=>{const p=e.touches[0];lx=p.clientX;ly=p.clientY;if(drag){e.preventDefault();move(p.clientX,p.clientY)}else if(timer&&(Math.abs(p.clientX-sx)>8||Math.abs(p.clientY-sy)>8)){clearTimeout(timer);timer=null}},{passive:false});
+ document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+ document.addEventListener('mousedown',e=>{if(e.button===0)down(e,e.clientX,e.clientY)});
+ document.addEventListener('mousemove',e=>{lx=e.clientX;ly=e.clientY;if(drag){e.preventDefault();move(e.clientX,e.clientY)}else if(timer&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){clearTimeout(timer);timer=null}});
+ document.addEventListener('mouseup',end);
+ // while editing, taps don't open cards
+ document.addEventListener('click',e=>{if(!e.target.closest('#home'))return;if(e.target.closest('.sx,[data-unhide],.editbar,.hidlist'))return;if(swallow||home.classList.contains('editing')&&e.target.closest('[data-sort]')){e.preventDefault();e.stopPropagation();swallow=false}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#home [data-sort]')&&!e.target.closest('[contenteditable]'))e.preventDefault()});
+ const rs=document.getElementById('sortReset');if(rs)rs.onclick=()=>{save({});location.reload()};
+})();
 </script>
 </body></html>
